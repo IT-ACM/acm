@@ -1,25 +1,160 @@
-/* Adaptación a tablets y móviles */
-@media (max-width: 1020px) {
-  .footer-grid { grid-template-columns: 1fr 1fr; }
-  .hero-inner { grid-template-columns: 1fr; }
-  .hero h1 { max-width: 20ch; }
+/* ==========================================================================
+   ADAPTACIÓN RESPONSIVE — TABLETS Y DISPOSITIVOS MÓVILES
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+  .pillars-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .filial-detail-grid,
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .section-header--split {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 }
-@media (max-width: 920px) {
-  .nav-toggle { display: inline-flex; }
-  .main-nav { display: none; position: absolute; left: 0; right: 0; top: 100%; max-height: calc(100vh - var(--alto-header)); overflow-y: auto; background: var(--color-superficie); border-bottom: 1px solid var(--color-borde); box-shadow: var(--sombra-menu); padding: .5rem 1.25rem 1.2rem; }
-  .main-nav.is-open { display: block; }
-  .nav-list { flex-direction: column; align-items: stretch; }
-  .nav-link, .nav-btn { width: 100%; justify-content: space-between; padding: .95rem .6rem; border-bottom: 1px solid var(--color-borde); border-radius: 0; }
-  .nav-link[aria-current="page"], .nav-btn.is-active { box-shadow: inset 4px 0 0 var(--color-acento); }
-  .submenu { position: static; min-width: 0; box-shadow: none; border: 0; border-left: 2px solid var(--color-borde); margin: .3rem 0 .6rem .6rem; padding: .2rem; }
+
+@media (max-width: 820px) {
+  :root {
+    --header-height: 68px;
+  }
+
+  .nav-toggle {
+    display: inline-flex;
+  }
+
+  .main-nav {
+    position: fixed;
+    top: var(--header-height);
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(180deg, #101113 0%, #08090A 100%);
+    padding: 1.5rem;
+    overflow-y: auto;
+    transform: translateX(100%);
+    opacity: 0;
+    visibility: hidden;
+    transition: transform var(--transition-smooth), opacity var(--transition-fast), visibility var(--transition-fast);
+    z-index: var(--z-mobile-nav);
+    border-top: 1px solid rgba(183, 189, 195, 0.16);
+  }
+
+  .main-nav.is-open {
+    transform: translateX(0);
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .nav-list {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.25rem;
+  }
+
+  .nav-link,
+  .nav-dropdown-trigger {
+    width: 100%;
+    justify-content: space-between;
+    padding: 1rem 0.75rem;
+    font-size: var(--text-base);
+    border-bottom: 1px solid rgba(183, 189, 195, 0.08);
+    border-radius: 0;
+  }
+
+  .nav-link::after,
+  .nav-dropdown-trigger::after {
+    display: none;
+  }
+
+  /* Submenú acordeón en móvil */
+  .dropdown-menu {
+    position: static;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    box-shadow: none;
+    border: none;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: var(--radius-sm);
+    min-width: 0;
+    display: none;
+    margin: 0.25rem 0 0.75rem;
+  }
+
+  .nav-item.is-open > .dropdown-menu {
+    display: block;
+  }
+
+  .split-grid,
+  .mvv-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
 }
-@media (max-width: 760px) {
-  .split, .form-fila { grid-template-columns: 1fr; }
-  .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
-  .brand-text { font-size: 1rem; }
-  .hero-acciones .btn, .cta .btn { width: 100%; justify-content: center; }
-}
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
-  .empresa-card:hover { transform: none; }
+
+@media (max-width: 600px) {
+  .container {
+    padding: 0 1.15rem;
+  }
+
+  .header-inner {
+    gap: 0.5rem;
+  }
+
+  .brand-link {
+    gap: 0.45rem;
+  }
+
+  .brand-mark {
+    width: 80px;
+    height: 38px;
+  }
+
+  .brand-tagline {
+    display: none;
+  }
+
+  .pillars-grid,
+  .stats-grid,
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .empresas-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .btn {
+    width: 100%;
+  }
+
+  .cta-panel {
+    padding: 2.25rem 1.5rem;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 }

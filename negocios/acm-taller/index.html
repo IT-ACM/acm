@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="es-PY" data-root="../../">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ACM Taller | Mecánica de precisión — [NOMBRE DEL HOLDING]</title>
+  <meta name="description" content="ACM Taller Mecánico: diagnóstico electrónico, mantenimiento preventivo, motor, frenos, suspensión, refrigeración y climatización multimarca.">
+  <meta property="og:title" content="ACM Taller | Mecánica de precisión">
+  <meta property="og:description" content="Un enfoque especializado para el cuidado de tu vehículo. Diagnóstico, mantenimiento y atención con transparencia.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/variables.css">
+  <link rel="stylesheet" href="../../css/styles.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/responsive.css">
+  <link rel="stylesheet" href="../../css/animations.css">
+  <link rel="stylesheet" href="../../css/acm-taller.css">
+</head>
+<body data-page="negocios">
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido principal</a>
+
+  <header id="site-header" class="site-header">
+    <div class="container header-inner">
+      <a href="../../index.html" class="brand-link" aria-label="Ir al inicio">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M4 20V4h4v16H4zm6-16h10v3.5h-6.2V10H19v3.5h-5.2V20H10V4z" fill="#C4B49A"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name" data-config-nombre>[NOMBRE DEL HOLDING]</span>
+          <span class="brand-tagline" data-config-lema>Grupo Empresarial</span>
+        </span>
+      </a>
+
+      <button
+        id="nav-toggle"
+        class="nav-toggle"
+        type="button"
+        aria-label="Abrir o cerrar menú de navegación"
+        aria-controls="main-nav"
+        aria-expanded="false">
+        <span class="hamburger-box" aria-hidden="true">
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </span>
+      </button>
+
+      <nav id="main-nav" class="main-nav" aria-label="Navegación principal">
+        <ul class="nav-list">
+          <li class="nav-item" data-nav-page="inicio">
+            <a href="../../index.html" class="nav-link">Inicio</a>
+          </li>
+          <li class="nav-item" data-nav-page="nosotros">
+            <a href="../../nosotros/" class="nav-link">Nosotros</a>
+          </li>
+          <li class="nav-item nav-item--has-dropdown" data-nav-page="negocios">
+            <button
+              type="button"
+              class="nav-dropdown-trigger"
+              aria-haspopup="true"
+              aria-expanded="false"
+              aria-controls="nav-negocios-dropdown">
+              Áreas de negocios
+              <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M6 9l6 6 6-6"/>
+              </svg>
+            </button>
+            <div id="nav-negocios-dropdown" class="dropdown-menu" role="menu"></div>
+          </li>
+          <li class="nav-item nav-item--has-dropdown" data-nav-page="contacto">
+            <button
+              type="button"
+              class="nav-dropdown-trigger"
+              aria-haspopup="true"
+              aria-expanded="false"
+              aria-controls="nav-contacto-dropdown">
+              Contacto
+              <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M6 9l6 6 6-6"/>
+              </svg>
+            </button>
+            <div id="nav-contacto-dropdown" class="dropdown-menu" role="menu"></div>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido-principal">
+    <!-- Hero ACM Taller -->
+    <section class="acm-hero" id="inicio">
+      <div class="container acm-hero-inner">
+        <nav class="acm-breadcrumb" aria-label="Ruta de navegación">
+          <a href="../../index.html">Inicio</a>
+          <span aria-hidden="true">/</span>
+          <a href="../">Áreas de negocios</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">ACM Taller</span>
+        </nav>
+
+        <span class="acm-eyebrow">ACM Taller · Servicio automotriz</span>
+        <h1>Precisión en<br>cada detalle.</h1>
+        <p class="acm-hero-lead">
+          Un enfoque especializado para el cuidado de tu vehículo. Diagnóstico, mantenimiento y atención con transparencia.
+        </p>
+        <div class="acm-actions">
+          <a class="acm-btn" href="#turno">Agendar servicio</a>
+          <a class="acm-btn acm-btn--outline" href="#servicios">Explorar servicios</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pilares -->
+    <div class="acm-strip">
+      <div class="container acm-strip-inner" id="acm-pillars-strip"></div>
+    </div>
+
+    <!-- Especialidades / Servicios -->
+    <section class="acm-section" id="servicios">
+      <div class="container">
+        <span class="acm-eyebrow">01 / Especialidades</span>
+        <h2>El cuidado que tu vehículo merece.</h2>
+        <p class="acm-section-sub">Soluciones para cada etapa de su mantenimiento.</p>
+        <div class="acm-services-grid" id="acm-services-grid"></div>
+      </div>
+    </section>
+
+    <!-- Filosofía -->
+    <section class="acm-section acm-section--band" id="nosotros">
+      <div class="container acm-split">
+        <div class="acm-photo-accordion" role="radiogroup" aria-label="Galería fotográfica de ACM Taller">
+          <input class="acm-photo-accordion-input" type="radio" name="acm-photo" id="acm-photo-workshop" checked>
+          <label class="acm-photo-panel" for="acm-photo-workshop">
+            <img src="../../assets/img/acm-taller/nosotros.jpg" alt="" loading="lazy">
+            <span class="acm-photo-caption">Trabajos en el taller</span>
+          </label>
+          <input class="acm-photo-accordion-input" type="radio" name="acm-photo" id="acm-photo-engine">
+          <label class="acm-photo-panel" for="acm-photo-engine">
+            <img src="../../assets/img/acm-taller/motor-mecanica.jpg" alt="" loading="lazy">
+            <span class="acm-photo-caption">Motor y mecánica</span>
+          </label>
+          <input class="acm-photo-accordion-input" type="radio" name="acm-photo" id="acm-photo-diagnostics">
+          <label class="acm-photo-panel" for="acm-photo-diagnostics">
+            <img src="../../assets/img/acm-taller/diagnostico-electronico.jpg" alt="" loading="lazy">
+            <span class="acm-photo-caption">Diagnóstico electrónico</span>
+          </label>
+          <input class="acm-photo-accordion-input" type="radio" name="acm-photo" id="acm-photo-brakes">
+          <label class="acm-photo-panel" for="acm-photo-brakes">
+            <img src="../../assets/img/acm-taller/frenos-suspension.jpg" alt="" loading="lazy">
+            <span class="acm-photo-caption">Frenos y suspensión</span>
+          </label>
+        </div>
+        <div>
+          <span class="acm-eyebrow">02 / Nuestra filosofía</span>
+          <h2>La confianza comienza con la transparencia.</h2>
+          <p class="acm-section-sub">
+            Una propuesta de atención centrada en entender las necesidades de tu vehículo, explicar cada intervención y mantenerte informado durante el proceso.
+          </p>
+          <div class="acm-actions">
+            <a class="acm-btn acm-btn--outline" href="#proceso">Conocé nuestro proceso</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Vehículos / Marcas -->
+    <section class="acm-section" id="marcas">
+      <div class="container">
+        <span class="acm-eyebrow">03 / Vehículos</span>
+        <h2>Especialización multimarca.</h2>
+        <div
+          class="acm-brands"
+          role="region"
+          aria-label="Logotipos de las marcas">
+          <div class="acm-brands-track" id="acm-brands-track"></div>
+        </div>
+        <p class="acm-notice">Marcas ilustrativas, sujetas a confirmación del taller. Servicio independiente.</p>
+      </div>
+    </section>
+
+    <!-- Proceso -->
+    <section class="acm-section acm-section--band" id="proceso">
+      <div class="container">
+        <span class="acm-eyebrow">04 / Experiencia ACM</span>
+        <h2>Un proceso claro, de principio a fin.</h2>
+        <div class="acm-steps" id="acm-steps-grid"></div>
+      </div>
+    </section>
+
+    <!-- Contacto y agendamiento -->
+    <section class="acm-section" id="turno">
+      <div class="container acm-split">
+        <div>
+          <span class="acm-eyebrow">05 / Contacto y agendamiento</span>
+          <h2>Estamos para ayudarte y agendar tu servicio.</h2>
+          <p class="acm-section-sub">
+            ACM Taller Mecánico · Paraguay.<br>
+            Completá los datos de tu vehículo y seleccioná una fecha de preferencia.
+          </p>
+          <div class="acm-social-links" role="group" aria-label="Redes sociales de ACM Taller">
+            <a class="acm-social-link" href="https://www.instagram.com/acmtallermecanico/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de ACM Taller" title="Instagram">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.8"/>
+                <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8"/>
+                <circle cx="17.5" cy="6.5" r="1" fill="currentColor"/>
+              </svg>
+            </a>
+            <a class="acm-social-link" href="https://www.facebook.com/acmtallermecanico/" target="_blank" rel="noopener noreferrer" aria-label="Facebook de ACM Taller" title="Facebook">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="currentColor" d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.093 10.125 24v-8.437H7.078v-3.49h3.047V9.413c0-3.02 1.792-4.69 4.533-4.69 1.312 0 2.686.236 2.686.236v2.977H15.83c-1.491 0-1.956.931-1.956 1.887v2.25h3.328l-.532 3.49h-2.796V24C19.612 23.093 24 18.1 24 12.073z"/>
+              </svg>
+            </a>
+            <a class="acm-social-link" href="https://www.tiktok.com/@acmtaller" target="_blank" rel="noopener noreferrer" aria-label="TikTok de ACM Taller" title="TikTok">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="currentColor" d="M19.6 7.2a6.8 6.8 0 0 1-4-1.3v8.4a6.1 6.1 0 1 1-5.3-6.1v3.2a3 3 0 1 0 2.1 2.9V2h3.2c.2 2 1.6 3.7 3.6 4.2.2.1.3.1.5.1v.9z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <form class="acm-form" id="acm-booking-form" novalidate>
+          <label>
+            Nombre
+            <input name="nombre" required autocomplete="name">
+          </label>
+          <label>
+            WhatsApp
+            <input name="telefono" type="tel" required autocomplete="tel">
+          </label>
+          <label>
+            Marca
+            <input name="marca" required placeholder="Ej. BMW">
+          </label>
+          <label>
+            Modelo
+            <input name="modelo" required placeholder="Ej. X5">
+          </label>
+          <label class="acm-form-full">
+            Servicio
+            <select name="servicio" id="acm-service-select"></select>
+          </label>
+          <label>
+            Fecha preferida
+            <input name="fecha" id="acm-date" type="date" required>
+          </label>
+          <label>
+            Horario
+            <select name="horario">
+              <option value="Mañana">Mañana</option>
+              <option value="Tarde">Tarde</option>
+            </select>
+          </label>
+          <label class="acm-form-full">
+            Observaciones
+            <textarea name="detalle" rows="3"></textarea>
+          </label>
+          <button class="acm-btn acm-btn--full acm-form-full" type="submit">Revisar solicitud</button>
+          <p class="acm-form-full acm-result" id="acm-result" role="status"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- Preguntas frecuentes -->
+    <section class="acm-section acm-section--band" id="preguntas-frecuentes">
+      <div class="container">
+        <span class="acm-eyebrow">06 / Ayuda</span>
+        <h2>Preguntas frecuentes.</h2>
+        <div class="acm-faq" id="acm-faq-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="../../index.html" class="brand-link" style="margin-bottom:1.1rem;">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <path d="M4 20V4h4v16H4zm6-16h10v3.5h-6.2V10H19v3.5h-5.2V20H10V4z" fill="#C4B49A"/>
+              </svg>
+            </span>
+            <span class="brand-text">
+              <span class="brand-name" data-config-nombre>[NOMBRE DEL HOLDING]</span>
+              <span class="brand-tagline" data-config-lema>Grupo Empresarial</span>
+            </span>
+          </a>
+          <p class="footer-text" data-config-desc>
+            Grupo empresarial enfocado en consolidar, impulsar y acompañar el desarrollo estratégico de sus empresas filiales.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="footer-heading">Contacto</h2>
+          <div id="footer-contact-info" class="footer-links"></div>
+        </div>
+
+        <div>
+          <h2 class="footer-heading">Navegación</h2>
+          <ul class="footer-links">
+            <li><a href="../../index.html">Inicio</a></li>
+            <li><a href="../../nosotros/">Nosotros</a></li>
+            <li><a href="../../negocios/">Áreas de negocios</a></li>
+            <li><a href="../../contacto/">Contacto</a></li>
+            <li><a href="../../mapa-del-sitio/">Mapa del sitio</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="footer-heading">Empresas filiales</h2>
+          <ul id="footer-empresas-list" class="footer-links"></ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© <span data-current-year>2026</span> <span data-config-razon>[RAZÓN SOCIAL S.A.]</span>. Todos los derechos reservados.</p>
+        <div class="footer-legal">
+          <span>RUC: <span data-config-ruc>[RUC A COMPLETAR]</span></span>
+          <span>Fotografías de ACM Group y <a href="https://www.instagram.com/acmtallermecanico/" target="_blank" rel="noopener noreferrer">@acmtallermecanico</a></span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../js/data/configuracion.js"></script>
+  <script src="../../js/data/empresas.js"></script>
+  <script src="../../js/data/acm-taller.js"></script>
+  <script src="../../js/navigation.js"></script>
+  <script src="../../js/render-empresas.js"></script>
+  <script src="../../js/contact.js"></script>
+  <script src="../../js/main.js"></script>
+  <script src="../../js/acm-taller.js"></script>
+</body>
+</html>

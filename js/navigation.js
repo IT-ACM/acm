@@ -1,124 +1,285 @@
-/* Cabecera y navegación: menú generado desde los datos, hamburguesa y desplegables accesibles. */
-(function () {
-  'use strict';
-  var IFT = window.IFT, h = IFT.h, cfg = IFT.cfg;
+/* ==========================================================================
+   NAVEGACIÓN DINÁMICA, SUBMENÚS ACCESIBLES Y MENÚ MÓVIL
+   ========================================================================== */
 
-  function marca() {
-    var contenido = cfg.logo
-      ? h('img', { src: IFT.url(cfg.logo), alt: 'Logotipo de ' + cfg.nombre })
-      : [h('span', { class: 'brand-mark', 'aria-hidden': 'true', text: cfg.siglas || 'H' }), h('span', { class: 'brand-text', text: cfg.nombre })];
-    return h('a', { class: 'brand', href: IFT.url(''), 'aria-label': cfg.nombre + ' — ir al inicio' }, contenido);
-  }
+window.IFT_NAV = (function () {
+  "use strict";
 
-  /* Ítems del submenú "Áreas de negocios" */
-  function itemsNegocios(activo) {
-    var li = [h('li', {}, h('a', { href: IFT.url('negocios/') }, h('span', {}, [h('span', { class: 'sub-title', text: 'Ver todas las áreas de negocios' }), h('span', { class: 'sub-meta', text: 'Panorama completo del grupo' })])))];
-    if (IFT.empresas.length) li.push(h('li', { class: 'sub-sep', role: 'separator' }));
-    IFT.empresas.forEach(function (e) {
-      var ext = /^https?:/i.test(e.url || '');
-      li.push(h('li', {}, h('a', { href: IFT.empresaHref(e), 'aria-current': activo === e.slug ? 'page' : null, target: ext ? '_blank' : null, rel: ext ? 'noopener noreferrer' : null }, [
-        IFT.icon(e.icono || 'briefcase', 22),
-        h('span', {}, [h('span', { class: 'sub-title', text: e.nombre }), h('span', { class: 'sub-meta', text: e.area || '' })])
-      ])));
-    });
-    return li;
-  }
-
-  /* Ítems del submenú "Contacto": solo se enlazan datos válidos; los marcadores no son enlaces */
-  function itemsContacto() {
-    var li = [];
-    function fila(icono, etiqueta, valor, href) {
-      var cuerpo = [IFT.icon(icono, 22), h('span', {}, [h('span', { class: 'sub-title', text: etiqueta }), h('span', { class: 'sub-meta', text: href ? valor : (valor || '[PENDIENTE]') + ' (pendiente de configurar)' })])];
-      li.push(h('li', {}, href ? h('a', { href: href }, cuerpo) : h('span', { class: 'sub-text' }, cuerpo)));
+  function sanitizeHref(url) {
+    if (!url || typeof url !== "string") return "#";
+    const trimmed = url.trim();
+    if (
+      trimmed.startsWith("http://") ||
+      trimmed.startsWith("https://") ||
+      trimmed.startsWith("tel:") ||
+      trimmed.startsWith("mailto:") ||
+      trimmed.startsWith("/") ||
+      trimmed.startsWith("./") ||
+      trimmed.startsWith("../") ||
+      trimmed.startsWith("#") ||
+      /^[a-zA-Z0-9_-]+(\/|\?|\.|$)/.test(trimmed)
+    ) {
+      return trimmed;
     }
-    (cfg.telefonos || []).forEach(function (t) {
-      var href = IFT.telHref(t.numero);
-      fila('phone', t.etiqueta || 'Teléfono', t.numero, href);
-    });
-    var wa = IFT.waHref(cfg.whatsapp && cfg.whatsapp.numero, cfg.whatsapp && cfg.whatsapp.mensaje);
-    fila('whatsapp', 'WhatsApp', cfg.whatsapp && cfg.whatsapp.numero, wa);
-    fila('mail', 'Correo electrónico', cfg.email, IFT.mailHref(cfg.email));
-    li.push(h('li', { class: 'sub-sep', role: 'separator' }));
-    li.push(h('li', {}, h('a', { href: IFT.url('contacto/'), 'aria-current': document.body.getAttribute('data-page') === 'contacto' ? 'page' : null }, h('span', {}, h('span', { class: 'sub-title', text: 'Página de contacto y formulario' })))));
-    return li;
+    return "#";
   }
 
-  function desplegable(id, texto, items, activa) {
-    var btn = h('button', { type: 'button', class: 'nav-btn' + (activa ? ' is-active' : ''), 'aria-expanded': 'false', 'aria-controls': id }, [texto, IFT.icon('chevron', 16)]);
-    var ul = h('ul', { class: 'submenu', id: id }, items);
-    return h('li', { class: 'has-sub' }, [btn, ul]);
+  function getRootPrefix() {
+    return document.documentElement.getAttribute("data-root") || "";
   }
 
-  IFT.renderHeader = function (mount) {
-    var pagina = document.body.getAttribute('data-page') || '';
-    var slug = document.body.getAttribute('data-slug') || '';
-    var nav = h('nav', { class: 'main-nav', id: 'menu-principal', 'aria-label': 'Navegación principal' }, h('ul', { class: 'nav-list' }, [
-      h('li', {}, h('a', { class: 'nav-link', href: IFT.url(''), 'aria-current': pagina === 'inicio' ? 'page' : null, text: 'Inicio' })),
-      h('li', {}, h('a', { class: 'nav-link', href: IFT.url('nosotros/'), 'aria-current': pagina === 'nosotros' ? 'page' : null, text: 'Nosotros' })),
-      desplegable('submenu-negocios', 'Áreas de negocios', itemsNegocios(slug), pagina === 'negocios'),
-      desplegable('submenu-contacto', 'Contacto', itemsContacto(), pagina === 'contacto')
-    ]));
-    var toggle = h('button', { type: 'button', class: 'nav-toggle', 'aria-expanded': 'false', 'aria-controls': 'menu-principal', 'aria-label': 'Abrir menú' }, [IFT.icon('menu', 24)]);
-    mount.appendChild(h('header', { class: 'site-header' }, h('div', { class: 'container header-inner' }, [marca(), toggle, nav])));
-    comportamiento(mount, toggle, nav);
-  };
-
-  function comportamiento(mount, toggle, nav) {
-    var subs = Array.prototype.slice.call(mount.querySelectorAll('.has-sub'));
-    var movil = window.matchMedia('(max-width: 920px)');
-    var puedeHover = window.matchMedia('(hover: hover)');
-
-    function cerrarSubs(excepto) {
-      subs.forEach(function (li) { if (li !== excepto) abrir(li, false); });
-    }
-    function abrir(li, estado) {
-      li.classList.toggle('is-open', estado);
-      li.querySelector('.nav-btn').setAttribute('aria-expanded', String(estado));
-    }
-    function menuMovil(estado) {
-      nav.classList.toggle('is-open', estado);
-      toggle.setAttribute('aria-expanded', String(estado));
-      toggle.setAttribute('aria-label', estado ? 'Cerrar menú' : 'Abrir menú');
-      toggle.replaceChild(IFT.icon(estado ? 'close' : 'menu', 24), toggle.firstChild);
-      if (!estado) cerrarSubs();
-    }
-
-    toggle.addEventListener('click', function () { menuMovil(!nav.classList.contains('is-open')); });
-
-    subs.forEach(function (li) {
-      var btn = li.querySelector('.nav-btn');
-      var enlaces = function () { return Array.prototype.slice.call(li.querySelectorAll('.submenu a')); };
-      btn.addEventListener('click', function () {
-        var estado = !li.classList.contains('is-open');
-        cerrarSubs(li); abrir(li, estado);
-      });
-      btn.addEventListener('keydown', function (ev) {
-        if (ev.key === 'ArrowDown') { ev.preventDefault(); abrir(li, true); var l = enlaces(); if (l[0]) l[0].focus(); }
-      });
-      li.addEventListener('keydown', function (ev) {
-        var l = enlaces(), i = l.indexOf(document.activeElement);
-        if (ev.key === 'Escape') { abrir(li, false); btn.focus(); ev.stopPropagation(); }
-        else if (ev.key === 'ArrowDown' && i > -1) { ev.preventDefault(); l[(i + 1) % l.length].focus(); }
-        else if (ev.key === 'ArrowUp' && i > -1) { ev.preventDefault(); (i === 0 ? btn : l[i - 1]).focus(); }
-      });
-      li.addEventListener('focusout', function (ev) {
-        if (ev.relatedTarget && !li.contains(ev.relatedTarget)) abrir(li, false);
-      });
-      // Hover solo con ratón en escritorio (táctil y teclado usan clic)
-      li.addEventListener('mouseenter', function () { if (puedeHover.matches && !movil.matches) { cerrarSubs(li); abrir(li, true); } });
-      li.addEventListener('mouseleave', function () { if (puedeHover.matches && !movil.matches) abrir(li, false); });
-    });
-
-    document.addEventListener('click', function (ev) {
-      if (!mount.contains(ev.target)) { cerrarSubs(); if (nav.classList.contains('is-open')) menuMovil(false); }
-    });
-    document.addEventListener('keydown', function (ev) {
-      if (ev.key === 'Escape' && nav.classList.contains('is-open')) { menuMovil(false); toggle.focus(); }
-    });
-    nav.addEventListener('click', function (ev) {
-      if (ev.target.closest && ev.target.closest('a') && nav.classList.contains('is-open')) menuMovil(false);
-    });
-    var alCambiar = function () { if (!movil.matches) menuMovil(false); };
-    if (movil.addEventListener) movil.addEventListener('change', alCambiar); else movil.addListener(alCambiar);
+  function buildUrl(relativePath) {
+    return getRootPrefix() + relativePath;
   }
+
+  function closeAllDropdowns(exceptItem) {
+    document.querySelectorAll(".nav-item.is-open").forEach(function (item) {
+      if (item !== exceptItem) {
+        item.classList.remove("is-open");
+        const trigger = item.querySelector(".nav-dropdown-trigger");
+        if (trigger) trigger.setAttribute("aria-expanded", "false");
+      }
+    });
+  }
+
+  function populateNegociosDropdown() {
+    const container = document.getElementById("nav-negocios-dropdown");
+    if (!container || !Array.isArray(window.IFT_EMPRESAS)) return;
+
+    container.textContent = "";
+
+    const label = document.createElement("span");
+    label.className = "dropdown-label";
+    label.textContent = "Empresas filiales";
+    container.appendChild(label);
+
+    window.IFT_EMPRESAS.forEach(function (emp) {
+      const link = document.createElement("a");
+      link.className = "dropdown-link";
+      link.setAttribute("role", "menuitem");
+      link.href = sanitizeHref(buildUrl(emp.url ? emp.url : ("negocios/plantilla-filial.html?slug=" + encodeURIComponent(emp.slug))));
+
+      const name = document.createElement("span");
+      name.textContent = emp.nombre;
+      link.appendChild(name);
+
+      const meta = document.createElement("span");
+      meta.className = "dropdown-link-meta";
+      meta.textContent = emp.area;
+      link.appendChild(meta);
+
+      container.appendChild(link);
+    });
+
+    const divider = document.createElement("div");
+    divider.className = "dropdown-divider";
+    container.appendChild(divider);
+
+    const viewAll = document.createElement("a");
+    viewAll.className = "dropdown-link dropdown-link--inline";
+    viewAll.setAttribute("role", "menuitem");
+    viewAll.href = sanitizeHref(buildUrl("negocios/"));
+    viewAll.textContent = "Ver todas las áreas";
+    container.appendChild(viewAll);
+  }
+
+  function populateContactoDropdown() {
+    const container = document.getElementById("nav-contacto-dropdown");
+    const cfg = window.IFT_CONFIG;
+    if (!container || !cfg || !cfg.contacto) return;
+
+    container.textContent = "";
+
+    const label = document.createElement("span");
+    label.className = "dropdown-label";
+    label.textContent = "Canales directos";
+    container.appendChild(label);
+
+    const c = cfg.contacto;
+
+    if (c.telefonoPrincipal) {
+      const telClean = c.telefonoPrincipal.replace(/[^+\d]/g, "");
+      const a = document.createElement("a");
+      a.className = "dropdown-link";
+      a.setAttribute("role", "menuitem");
+      a.href = sanitizeHref("tel:" + telClean);
+      const t = document.createElement("span");
+      t.textContent = c.telefonoPrincipal;
+      const m = document.createElement("span");
+      m.className = "dropdown-link-meta";
+      m.textContent = "Teléfono principal";
+      a.append(t, m);
+      container.appendChild(a);
+    }
+
+    if (Array.isArray(c.telefonosSecundarios)) {
+      c.telefonosSecundarios.forEach(function (sec) {
+        if (!sec.numero) return;
+        const numClean = sec.numero.replace(/[^+\d]/g, "");
+        const a = document.createElement("a");
+        a.className = "dropdown-link";
+        a.setAttribute("role", "menuitem");
+        a.href = sanitizeHref("tel:" + numClean);
+        const t = document.createElement("span");
+        t.textContent = sec.numero;
+        const m = document.createElement("span");
+        m.className = "dropdown-link-meta";
+        m.textContent = sec.etiqueta || "Teléfono";
+        a.append(t, m);
+        container.appendChild(a);
+      });
+    }
+
+    if (c.whatsapp) {
+      const waDigits = c.whatsapp.replace(/\D/g, "");
+      const waText = encodeURIComponent(c.whatsappTexto || "");
+      const a = document.createElement("a");
+      a.className = "dropdown-link";
+      a.setAttribute("role", "menuitem");
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.href = sanitizeHref("https://wa.me/" + waDigits + (waText ? "?text=" + waText : ""));
+      const t = document.createElement("span");
+      t.textContent = "WhatsApp corporativo";
+      const m = document.createElement("span");
+      m.className = "dropdown-link-meta";
+      m.textContent = "Respuesta por mensajería";
+      a.append(t, m);
+      container.appendChild(a);
+    }
+
+    if (c.email) {
+      const a = document.createElement("a");
+      a.className = "dropdown-link";
+      a.setAttribute("role", "menuitem");
+      a.href = sanitizeHref("mailto:" + c.email);
+      const t = document.createElement("span");
+      t.textContent = c.email;
+      const m = document.createElement("span");
+      m.className = "dropdown-link-meta";
+      m.textContent = "Correo electrónico";
+      a.append(t, m);
+      container.appendChild(a);
+    }
+
+    const divider = document.createElement("div");
+    divider.className = "dropdown-divider";
+    container.appendChild(divider);
+
+    const goPage = document.createElement("a");
+    goPage.className = "dropdown-link dropdown-link--inline";
+    goPage.setAttribute("role", "menuitem");
+    goPage.href = sanitizeHref(buildUrl("contacto/"));
+    goPage.textContent = "Ir a la página de contacto";
+    container.appendChild(goPage);
+  }
+
+  function highlightActiveLink() {
+    const activePage = document.body.getAttribute("data-page") || "";
+    document.querySelectorAll("[data-nav-page]").forEach(function (el) {
+      if (el.getAttribute("data-nav-page") === activePage) {
+        el.classList.add("is-active");
+        const link = el.matches("a") ? el : el.querySelector("a, button");
+        if (link) link.setAttribute("aria-current", "page");
+      }
+    });
+  }
+
+  function initDropdownInteractions() {
+    const isDesktopHover = function () {
+      return window.matchMedia("(min-width: 821px) and (hover: hover)").matches;
+    };
+
+    document.querySelectorAll(".nav-item--has-dropdown").forEach(function (item) {
+      const trigger = item.querySelector(".nav-dropdown-trigger");
+      if (!trigger) return;
+
+      trigger.addEventListener("click", function (e) {
+        e.preventDefault();
+        const isOpen = item.classList.contains("is-open");
+        closeAllDropdowns(item);
+        item.classList.toggle("is-open", !isOpen);
+        trigger.setAttribute("aria-expanded", String(!isOpen));
+      });
+
+      item.addEventListener("mouseenter", function () {
+        if (isDesktopHover()) {
+          closeAllDropdowns(item);
+          item.classList.add("is-open");
+          trigger.setAttribute("aria-expanded", "true");
+        }
+      });
+
+      item.addEventListener("mouseleave", function () {
+        if (isDesktopHover()) {
+          item.classList.remove("is-open");
+          trigger.setAttribute("aria-expanded", "false");
+        }
+      });
+    });
+
+    document.addEventListener("click", function (e) {
+      if (!e.target.closest(".nav-item--has-dropdown")) {
+        closeAllDropdowns(null);
+      }
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") {
+        closeAllDropdowns(null);
+        const toggle = document.getElementById("nav-toggle");
+        const nav = document.getElementById("main-nav");
+        if (nav && nav.classList.contains("is-open")) {
+          nav.classList.remove("is-open");
+          if (toggle) {
+            toggle.setAttribute("aria-expanded", "false");
+            toggle.focus();
+          }
+          document.body.style.overflow = "";
+        }
+      }
+    });
+  }
+
+  function initMobileMenu() {
+    const toggle = document.getElementById("nav-toggle");
+    const nav = document.getElementById("main-nav");
+    if (!toggle || !nav) return;
+
+    toggle.addEventListener("click", function () {
+      const isOpen = nav.classList.toggle("is-open");
+      toggle.setAttribute("aria-expanded", String(isOpen));
+      document.body.style.overflow = isOpen ? "hidden" : "";
+    });
+
+    nav.addEventListener("click", function (e) {
+      const clickedLink = e.target.closest("a");
+      if (clickedLink && window.innerWidth <= 820) {
+        nav.classList.remove("is-open");
+        toggle.setAttribute("aria-expanded", "false");
+        document.body.style.overflow = "";
+      }
+    });
+  }
+
+  function initStickyHeader() {
+    const header = document.getElementById("site-header");
+    if (!header) return;
+    const onScroll = function () {
+      header.classList.toggle("is-scrolled", window.scrollY > 18);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+  }
+
+  function init() {
+    populateNegociosDropdown();
+    populateContactoDropdown();
+    highlightActiveLink();
+    initDropdownInteractions();
+    initMobileMenu();
+    initStickyHeader();
+  }
+
+  return { init: init, sanitizeHref: sanitizeHref, buildUrl: buildUrl };
 })();

@@ -1,90 +1,139 @@
-/* Página de contacto: datos desde config, mapa, validación y envío (solo si hay endpoint configurado). */
-(function () {
-  'use strict';
-  var IFT = window.IFT, h = IFT.h, cfg = IFT.cfg;
+/* ==========================================================================
+   VALIDACIÓN DEL FORMULARIO DE CONTACTO E INTEGRACIÓN CONFIGURABLE
+   Importante: No simula envíos exitosos cuando no existe un backend real.
+   ========================================================================== */
 
-  IFT.iniciarContacto = function () {
-    var info = document.getElementById('contacto-info');
-    var form = document.getElementById('form-contacto');
-    if (!info || !form) return;
+window.IFT_CONTACT = (function () {
+  "use strict";
 
-    /* Datos del holding */
-    var wa = IFT.waHref(cfg.whatsapp && cfg.whatsapp.numero, cfg.whatsapp && cfg.whatsapp.mensaje);
-    var lista = h('ul', { class: 'lista-datos' }, [
-      IFT.filaDato('pin', 'Dirección', [cfg.direccion, cfg.ciudad, cfg.pais].filter(Boolean).join(', '), ''),
-      (cfg.telefonos || []).map(function (t) { return IFT.filaDato('phone', t.etiqueta || 'Teléfono', t.numero, IFT.telHref(t.numero)); }),
-      IFT.filaDato('whatsapp', 'WhatsApp', 'Escribir por WhatsApp', wa),
-      IFT.filaDato('mail', 'Correo electrónico', cfg.email, IFT.mailHref(cfg.email))
-    ]);
-    // La dirección es texto informativo, no un enlace:
-    if (!IFT.esPlaceholder(cfg.direccion)) { var d = lista.firstChild.querySelector('.pendiente'); if (d) { d.className = ''; d.textContent = [cfg.direccion, cfg.ciudad, cfg.pais].filter(Boolean).join(', '); } }
-    info.appendChild(lista);
-    var redes = IFT.redes(cfg.redesSociales); if (redes) info.appendChild(redes);
+  function setError(input, message) {
+    const group = input.closest(".form-group");
+    const errEl = group ? group.querySelector(".form-error") : null;
+    input.classList.toggle("is-invalid", Boolean(message));
+    if (errEl) errEl.textContent = message || "";
+  }
 
-    var mapaUrl = IFT.httpsUrl(cfg.mapaUrl);
-    var mapa = document.getElementById('mapa');
-    if (mapa) mapa.appendChild(mapaUrl
-      ? h('iframe', { src: mapaUrl, title: 'Mapa de ubicación de ' + cfg.nombre, loading: 'lazy', referrerpolicy: 'no-referrer-when-downgrade' })
-      : h('p', { text: '[MAPA] Se mostrará cuando se configure una dirección verificable (mapaUrl en js/data/config.js).' }));
+  function validateForm(form) {
+    let valid = true;
 
-    /* Motivos y política */
-    var sel = form.elements.motivo;
-    ((cfg.formulario && cfg.formulario.motivos) || []).forEach(function (m) { sel.appendChild(h('option', { value: m, text: m })); });
-    var pol = document.getElementById('enlace-politica');
-    if (pol && cfg.politicaPrivacidadUrl) pol.appendChild(h('a', { href: cfg.politicaPrivacidadUrl, text: 'Política de privacidad' }));
+    const nombre = form.querySelector("#nombre");
+    const email = form.querySelector("#email");
+    const motivo = form.querySelector("#motivo");
+    const mensaje = form.querySelector("#mensaje");
+    const privacidad = form.querySelector("#privacidad");
 
-    /* Prellenar empresa si viene de una filial: contacto/?empresa=slug */
-    var q = new URLSearchParams(location.search).get('empresa');
-    var emp = IFT.empresas.filter(function (e) { return e.slug === q; })[0];
-    if (emp) form.elements.empresa.value = emp.nombre;
-    var curso = new URLSearchParams(location.search).get('curso');
-    if (curso) form.elements.mensaje.value = 'Hola, quisiera recibir información sobre el curso "' + curso.slice(0, 120) + '".';
-
-    /* Validación */
-    var reglas = {
-      nombre: function (v) { return v.trim().length >= 2 ? '' : 'Escribí tu nombre (mínimo 2 caracteres).'; },
-      email: function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? '' : 'Escribí un correo válido, por ejemplo nombre@dominio.com.'; },
-      telefono: function (v) { return !v.trim() || /^\+?[\d\s().-]{6,20}$/.test(v.trim()) ? '' : 'Usá solo números, espacios, + o guiones (mínimo 6 dígitos).'; },
-      motivo: function (v) { return v ? '' : 'Elegí el motivo de tu consulta.'; },
-      mensaje: function (v) { var n = v.trim().length; return n < 10 ? 'Contanos tu consulta en al menos 10 caracteres.' : n > 2000 ? 'El mensaje no puede superar los 2000 caracteres.' : ''; },
-      privacidad: function (v, el) { return el.checked ? '' : 'Debés aceptar el tratamiento de tus datos para poder enviar la consulta.'; }
-    };
-    function validar(nombre) {
-      var el = form.elements[nombre], err = document.getElementById('err-' + nombre);
-      var msg = reglas[nombre](el.value, el);
-      err.textContent = msg;
-      if (msg) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid');
-      return !msg;
-    }
-    Object.keys(reglas).forEach(function (n) {
-      var el = form.elements[n];
-      el.addEventListener('blur', function () { validar(n); });
-      el.addEventListener('input', function () { if (el.getAttribute('aria-invalid')) validar(n); });
-    });
-
-    var estado = document.getElementById('estado-form');
-    function mostrar(tipo, texto) {
-      estado.hidden = false; estado.className = 'estado-form estado-form--' + tipo; estado.textContent = texto;
+    if (nombre) {
+      if (nombre.value.trim().length < 2) {
+        setError(nombre, "Ingresá tu nombre completo.");
+        valid = false;
+      } else {
+        setError(nombre, "");
+      }
     }
 
-    form.addEventListener('submit', function (ev) {
-      ev.preventDefault();
-      var invalidos = Object.keys(reglas).filter(function (n) { return !validar(n); });
-      if (invalidos.length) { form.elements[invalidos[0]].focus(); mostrar('error', 'Revisá los campos marcados: hay ' + invalidos.length + ' dato(s) por corregir.'); return; }
-      if (form.elements._gotcha.value) return; // señuelo anti-spam
+    if (email) {
+      const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim());
+      if (!emailOk) {
+        setError(email, "Ingresá un correo electrónico válido.");
+        valid = false;
+      } else {
+        setError(email, "");
+      }
+    }
 
-      var endpoint = IFT.httpsUrl(cfg.formulario && cfg.formulario.endpoint);
-      if (!endpoint) {
-        mostrar('info', 'El formulario es correcto, pero el envío todavía no está habilitado en este sitio: falta configurar formulario.endpoint. Tu consulta no fue enviada. Mientras tanto, usá los datos de contacto de esta página.');
+    if (motivo) {
+      if (!motivo.value) {
+        setError(motivo, "Seleccioná el motivo de tu consulta.");
+        valid = false;
+      } else {
+        setError(motivo, "");
+      }
+    }
+
+    if (mensaje) {
+      if (mensaje.value.trim().length < 10) {
+        setError(mensaje, "El mensaje debe tener al menos 10 caracteres.");
+        valid = false;
+      } else {
+        setError(mensaje, "");
+      }
+    }
+
+    if (privacidad) {
+      if (!privacidad.checked) {
+        setError(privacidad, "Debés aceptar el tratamiento de datos para continuar.");
+        valid = false;
+      } else {
+        setError(privacidad, "");
+      }
+    }
+
+    return valid;
+  }
+
+  function showStatus(statusEl, type, message) {
+    if (!statusEl) return;
+    statusEl.className = "form-status is-visible form-status--" + type;
+    statusEl.textContent = message;
+  }
+
+  function init() {
+    const form = document.getElementById("contact-form");
+    const statusEl = document.getElementById("form-status");
+    if (!form) return;
+
+    form.addEventListener("submit", async function (e) {
+      e.preventDefault();
+
+      if (!validateForm(form)) {
+        showStatus(statusEl, "error", "Revisá los campos señalados antes de enviar el formulario.");
         return;
       }
-      var datos = {};
-      ['nombre', 'email', 'telefono', 'empresa', 'motivo', 'mensaje'].forEach(function (k) { datos[k] = form.elements[k].value.trim(); });
-      var boton = form.querySelector('button[type="submit"]'); boton.disabled = true; mostrar('info', 'Enviando…');
-      fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(datos) })
-        .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); form.reset(); mostrar('ok', 'Recibimos tu consulta. Te responderemos a la brevedad.'); })
-        .catch(function () { mostrar('error', 'No pudimos enviar tu consulta. Probá de nuevo en unos minutos o usá los datos de contacto de esta página.'); })
-        .then(function () { boton.disabled = false; });
+
+      const cfg = window.IFT_CONFIG && window.IFT_CONFIG.formulario;
+      const endpoint = cfg && cfg.endpoint ? cfg.endpoint.trim() : "";
+
+      if (!endpoint) {
+        showStatus(
+          statusEl,
+          "warning",
+          "Validación completada correctamente, pero el envío real aún no está configurado. Definí un endpoint de backend o proveedor de formularios en js/data/configuracion.js (campo formulario.endpoint) o escribinos por correo directo."
+        );
+        return;
+      }
+
+      const submitBtn = form.querySelector('button[type="submit"]');
+      if (submitBtn) submitBtn.disabled = true;
+
+      try {
+        const payload = {
+          nombre: form.nombre.value.trim(),
+          email: form.email.value.trim(),
+          telefono: form.telefono.value.trim(),
+          empresa: form.empresa.value.trim(),
+          motivo: form.motivo.value,
+          mensaje: form.mensaje.value.trim()
+        };
+
+        const response = await fetch(endpoint, {
+          method: cfg.metodo || "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify(payload)
+        });
+
+        if (!response.ok) {
+          throw new Error("Respuesta no satisfactoria del servidor");
+        }
+
+        showStatus(statusEl, "success", "Tu mensaje fue enviado correctamente. Nos pondremos en contacto a la brevedad.");
+        form.reset();
+      } catch (err) {
+        showStatus(statusEl, "error", "No se pudo enviar el mensaje en este momento. Verificá tu conexión o contactanos por teléfono/correo.");
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+      }
     });
-  };
+  }
+
+  return { init: init };
 })();

@@ -1,37 +1,184 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-root="../">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Mapa del sitio | [NOMBRE DEL HOLDING]</title>
-  <meta name="description" content="Listado de todas las páginas públicas del sitio.">
-  <meta name="theme-color" content="#0a0a0b">
-  <link rel="canonical" href="https://midominio.com.py/ift/mapa-del-sitio/">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mapa del Sitio | [NOMBRE DEL HOLDING]</title>
+  <meta name="description" content="Índice visible de secciones y páginas de empresas filiales del sitio web.">
+  <meta property="og:title" content="Mapa del Sitio | [NOMBRE DEL HOLDING]">
+  <meta property="og:description" content="Índice visible de secciones y páginas de empresas filiales del sitio web.">
   <meta property="og:type" content="website">
-  <meta property="og:locale" content="es_PY">
-  <meta property="og:site_name" content="[NOMBRE DEL HOLDING]">
-  <meta property="og:title" content="Mapa del sitio | [NOMBRE DEL HOLDING]">
-  <meta property="og:description" content="Listado de todas las páginas públicas del sitio.">
-  <meta property="og:url" content="https://midominio.com.py/ift/mapa-del-sitio/">
-  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/variables.css">
   <link rel="stylesheet" href="../css/styles.css">
   <link rel="stylesheet" href="../css/components.css">
   <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/animations.css">
 </head>
-<body data-root="../" data-page="mapa" data-vista="mapa">
-  <a class="skip-link" href="#contenido">Saltar al contenido</a>
-  <div id="site-header"></div>
-  <noscript><div class="noscript-aviso">Este sitio necesita JavaScript. Enlaces: <a href="../">Inicio</a> · <a href="../nosotros/">Nosotros</a> · <a href="../negocios/">Áreas de negocios</a> · <a href="../contacto/">Contacto</a></div></noscript>
-  <main id="contenido" tabindex="-1"></main>
-  <div id="site-footer"></div>
-  <script src="../js/data/config.js" defer></script>
-  <script src="../js/data/empresas.js" defer></script>
-  <script src="../js/data/contenido.js" defer></script>
-  <script src="../js/icons.js" defer></script>
-  <script src="../js/utils.js" defer></script>
-  <script src="../js/navigation.js" defer></script>
-  <script src="../js/render-empresas.js" defer></script>
-  <script src="../js/main.js" defer></script>
+<body data-page="">
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido principal</a>
+
+  <header id="site-header" class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="brand-link" aria-label="Ir al inicio">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M4 20V4h4v16H4zm6-16h10v3.5h-6.2V10H19v3.5h-5.2V20H10V4z" fill="#C4B49A"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name" data-config-nombre>[NOMBRE DEL HOLDING]</span>
+          <span class="brand-tagline" data-config-lema>Grupo Empresarial</span>
+        </span>
+      </a>
+
+      <button
+        id="nav-toggle"
+        class="nav-toggle"
+        type="button"
+        aria-label="Abrir o cerrar menú de navegación"
+        aria-controls="main-nav"
+        aria-expanded="false">
+        <span class="hamburger-box" aria-hidden="true">
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </span>
+      </button>
+
+      <nav id="main-nav" class="main-nav" aria-label="Navegación principal">
+        <ul class="nav-list">
+          <li class="nav-item" data-nav-page="inicio">
+            <a href="../index.html" class="nav-link">Inicio</a>
+          </li>
+          <li class="nav-item" data-nav-page="nosotros">
+            <a href="../nosotros/" class="nav-link">Nosotros</a>
+          </li>
+          <li class="nav-item nav-item--has-dropdown" data-nav-page="negocios">
+            <button
+              type="button"
+              class="nav-dropdown-trigger"
+              aria-haspopup="true"
+              aria-expanded="false"
+              aria-controls="nav-negocios-dropdown">
+              Áreas de negocios
+              <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M6 9l6 6 6-6"/>
+              </svg>
+            </button>
+            <div id="nav-negocios-dropdown" class="dropdown-menu" role="menu"></div>
+          </li>
+          <li class="nav-item nav-item--has-dropdown" data-nav-page="contacto">
+            <button
+              type="button"
+              class="nav-dropdown-trigger"
+              aria-haspopup="true"
+              aria-expanded="false"
+              aria-controls="nav-contacto-dropdown">
+              Contacto
+              <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M6 9l6 6 6-6"/>
+              </svg>
+            </button>
+            <div id="nav-contacto-dropdown" class="dropdown-menu" role="menu"></div>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido-principal">
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Ruta de navegación">
+          <a href="../index.html">Inicio</a>
+          <span class="breadcrumb-sep">/</span>
+          <span aria-current="page">Mapa del sitio</span>
+        </nav>
+        <span class="eyebrow">Navegación General</span>
+        <h1>Mapa del sitio</h1>
+      </div>
+    </section>
+
+    <section class="section section--charcoal">
+      <div class="container sitemap-list">
+        <div class="panel-box sitemap-group">
+          <h2>Secciones principales</h2>
+          <ul>
+            <li><a href="../index.html">Inicio</a></li>
+            <li><a href="../nosotros/">Nosotros</a></li>
+            <li><a href="../negocios/">Áreas de negocios</a></li>
+            <li><a href="../contacto/">Contacto</a></li>
+          </ul>
+        </div>
+        <div class="panel-box sitemap-group">
+          <h2>Empresas filiales (dinámico)</h2>
+          <ul id="sitemap-empresas"></ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="../index.html" class="brand-link" style="margin-bottom:1.1rem;">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <path d="M4 20V4h4v16H4zm6-16h10v3.5h-6.2V10H19v3.5h-5.2V20H10V4z" fill="#C4B49A"/>
+              </svg>
+            </span>
+            <span class="brand-text">
+              <span class="brand-name" data-config-nombre>[NOMBRE DEL HOLDING]</span>
+              <span class="brand-tagline" data-config-lema>Grupo Empresarial</span>
+            </span>
+          </a>
+          <p class="footer-text" data-config-desc>
+            Grupo empresarial enfocado en consolidar, impulsar y acompañar el desarrollo estratégico de sus empresas filiales.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="footer-heading">Contacto</h2>
+          <div id="footer-contact-info" class="footer-links"></div>
+        </div>
+
+        <div>
+          <h2 class="footer-heading">Navegación</h2>
+          <ul class="footer-links">
+            <li><a href="../index.html">Inicio</a></li>
+            <li><a href="../nosotros/">Nosotros</a></li>
+            <li><a href="../negocios/">Áreas de negocios</a></li>
+            <li><a href="../contacto/">Contacto</a></li>
+            <li><a href="../mapa-del-sitio/">Mapa del sitio</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="footer-heading">Empresas filiales</h2>
+          <ul id="footer-empresas-list" class="footer-links"></ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© <span data-current-year>2026</span> <span data-config-razon>[RAZÓN SOCIAL S.A.]</span>. Todos los derechos reservados.</p>
+        <div class="footer-legal">
+          <span>RUC: <span data-config-ruc>[RUC A COMPLETAR]</span></span>
+          <span>Contenido institucional editable</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/data/configuracion.js"></script>
+  <script src="../js/data/empresas.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/render-empresas.js"></script>
+  <script src="../js/contact.js"></script>
+  <script src="../js/main.js"></script>
+
 </body>
 </html>

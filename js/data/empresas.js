@@ -1,95 +1,123 @@
-/* ==========================================================
-   FILIALES — ÚNICA FUENTE DE DATOS
-   Al agregar un objeto acá, la filial aparece en el menú,
-   la portada, Nosotros, Áreas de negocios, el pie de página
-   y el mapa del sitio. Luego ejecutá: node tools/generar-filiales.js
-   (crea la carpeta negocios/<slug>/ y actualiza sitemap.xml).
+/* ==========================================================================
+   FUENTE ÚNICA DE DATOS — EMPRESAS FILIALES
+   Agregar un nuevo objeto a este arreglo actualiza automáticamente:
+   1. El menú desplegable "Áreas de negocios"
+   2. Las tarjetas en Inicio y en /negocios/
+   3. El listado del Footer
+   4. El mapa del sitio y el enlace a la página de cada filial
+   Si la filial tiene una página dedicada propia, indicá su ruta relativa
+   en la propiedad "url" (ej. "negocios/acm-taller/"). Si no, se usa
+   la plantilla reutilizable negocios/plantilla-filial.html?slug=...
+   ========================================================================== */
 
-   TODOS ESTOS DATOS SON FICTICIOS (demo: true). Reemplazalos antes de publicar.
-   ========================================================== */
 window.IFT_EMPRESAS = [
   {
-    id: 1,
-    nombre: "ACM GROUP TALLER MECÁNICO",
-    slug: "acm-group-taller-mecanico",      // nombre de la filial en formato URL
-    area: "Taller",             // nombre del área de negocios a la que pertenece
-    icono: "truck",                          // chip | building | truck | leaf | briefcase | globe | shield | star
-    descripcion: "Texto de demostración: breve descripción de la actividad de esta filial.",
-    descripcionLarga: "Texto de demostración. Reemplazar por la presentación oficial de la empresa: qué hace, a quién atiende y cuál es su rol dentro del grupo.",
-    productos: ["Servicio de demostración A", "Servicio de demostración B", "Servicio de demostración C"],
-    logo: "assets/logos/LOGO-ACM.png",                               // ruta desde la raíz, ej.: "assets/logos/filial-uno.svg"
-    url: "",                                // vacío = negocios/<slug>/ ; también admite una URL https externa
-    telefono: "+595992432543",                           // ej.: "+595981000000"
+    id: "empresa-1",
+    nombre: "ACM Taller",
+    slug: "acm-taller",
+    area: "Servicio Automotriz",
+    descripcion:
+      "Taller mecánico especializado con enfoque en precisión técnica, diagnóstico electrónico, mantenimiento preventivo y atención multimarca con transparencia.",
+    historia:
+      "ACM Taller forma parte del portafolio del holding en el sector automotriz. Brinda soluciones integrales de diagnóstico, mantenimiento y atención técnica personalizada.",
+    logo: "assets/logos/acm-taller.png",
+    imagen: "assets/img/acm-taller-hero.gif",
+    url: "negocios/acm-taller/",
+    colorAcento: "#C1B49E",
+    esDemo: false,
+    servicios: [
+      "Mantenimiento preventivo",
+      "Motor y mecánica",
+      "Diagnóstico electrónico",
+      "Frenos y suspensión",
+      "Refrigeración",
+      "Climatización"
+    ],
+    telefono: "",
     email: "",
-    redesSociales: { facebook: "", instagram: "https://www.instagram.com/acmtallermecanico?dlrf=d2ZrdnU2aTQ4amRn", linkedin: "", youtube: "" },
-    colorAcento: "",                        // opcional, ej.: "#2a7f62"
-    demo: false
+    whatsapp: "",
+    redesSociales: {
+      instagram: "https://www.instagram.com/acmtallermecanico/"
+    }
   },
   {
-    id: 2,
-    nombre: "IFT Entrenamientos",
-    slug: "ift",
-    area: "Instituto de Formación Técnica",
-    icono: "building",
-    descripcion: "Centro de formación técnica del grupo ACM, con cursos orientados al desarrollo de habilidades aplicables al ámbito laboral.",
-    descripcionLarga: "IFT Entrenamientos es el instituto de formación técnica del grupo ACM. Su propuesta se centra en acercar conocimientos técnicos y desarrollar habilidades vinculadas al trabajo. La información de modalidad, duración, requisitos y próximas fechas se publicará en la ficha de cada curso.",
-    cursosDescripcion: "Conocé las capacitaciones disponibles. Cada ficha puede incluir modalidad, duración y nivel; consultanos para recibir información sobre fechas e inscripción.",
-    cursosVacio: "Estamos preparando la publicación de los próximos cursos. Escribinos para consultar la oferta y las próximas fechas.",
-    disertantesDescripcion: "Conocé a los profesionales que comparten su experiencia y conocimientos en nuestras capacitaciones.",
-    disertantesVacio: "Próximamente compartiremos información sobre nuestros disertantes.",
-    disertantes: [
-      {
-        nombre: "Camilo Mieres",
-        especialidad: "Diagnóstico de transmisiones automáticas",
-        foto: "assets/img/disertantes/disertante-demo.svg",
-        descripcion: "Perfil de ejemplo. Un disertante puede contar aquí su experiencia en el diagnóstico y mantenimiento de transmisiones automáticas, y el enfoque práctico que comparte en sus capacitaciones.",
-        demo: false
-      },
-      {
-        nombre: "Cassio Moroni",
-        especialidad: "Especialista en cambios automaticos",
-        foto: "assets/img/disertantes/disertante-demo.svg",
-        descripcion: "Perfil de ejemplo. Un disertante puede contar aquí su experiencia en el diagnóstico y mantenimiento de transmisiones automáticas, y el enfoque práctico que comparte en sus capacitaciones.",
-        demo: false
-      }
+    id: "empresa-2",
+    nombre: "Vértice Logística [Demo]",
+    slug: "vertice-logistica",
+    area: "Logística y Distribución",
+    descripcion:
+      "Empresa de demostración dedicada a la coordinación de cadena de suministro, almacenamiento y distribución estratégica.",
+    historia:
+      "Contenido provisional de demostración. Este espacio permite presentar la capacidad instalada, cobertura geográfica y estándares de servicio de la unidad logística.",
+    logo: "assets/logos/filial-logistica.svg",
+    imagen: "assets/img/hero-holding.jpg",
+    colorAcento: "#8FA9BF",
+    esDemo: true,
+    servicios: [
+      "Almacenamiento y gestión de inventarios",
+      "Transporte corporativo y última milla",
+      "Trazabilidad de cargas en tiempo real",
+      "Consultoría en cadena de suministro"
     ],
-    cursos: [
-      {
-        nombre: "Curso de transmisiones automaticas",
-        demo: false,
-        descripcion: "Curso de ejemplo para mostrar cómo se publicarán las capacitaciones. Reemplazá esta información por los datos oficiales antes de ofrecer inscripciones.",
-        modalidad: "Presencial",
-        duracion: "120 horas",
-        nivel: "1 y 2",
-        proximaFecha: "20 y 21 de noviembre",
-        requisitos: "A confirmar"
-      },
-      {
-        nombre: "Diagnóstico electrónico automotriz",
-        demo: false,
-        descripcion: "Curso de ejemplo para mostrar cómo se publicarán las capacitaciones. Reemplazá esta información por los datos oficiales antes de ofrecer inscripciones.",
-        modalidad: "A confirmar",
-        duracion: "A confirmar",
-        nivel: "A confirmar",
-        proximaFecha: "A confirmar",
-        requisitos: "A confirmar"
-      }
-    ],
-    logo: "assets/logos/LOGO-IFT.jpeg", url: "", telefono: "+595973492024", email: "",
-    redesSociales: { facebook: "", instagram: "https://www.instagram.com/ift_py/", linkedin: "", youtube: "https://youtube.com/@iftentrenamientos" },
-    colorAcento: "", demo: false
+    telefono: "+595 21 000 002",
+    email: "logistica@midominio.com.py",
+    whatsapp: "",
+    redesSociales: {
+      linkedin: "",
+      instagram: ""
+    }
   },
   {
-    id: 3,
-    nombre: "Automatic Transmission ACM",
-    slug: "acm-automatic-transmision",
-    area: "Transmisiones Automáticas",
-    icono: "truck",
-    descripcion: "Texto de demostración: breve descripción de la actividad de esta filial.",
-    descripcionLarga: "Texto de demostración. Reemplazar por la presentación oficial de la empresa.",
-    productos: ["Servicio de demostración A", "Servicio de demostración B", "Servicio de demostración C", "Servicio de demostración D"],
-    logo: "", url: "", telefono: "", email: "",
-    redesSociales: { facebook: "", instagram: "", linkedin: "", youtube: "" },
-    colorAcento: "", demo: false
+    id: "empresa-3",
+    nombre: "CoreTech Soluciones [Demo]",
+    slug: "coretech-soluciones",
+    area: "Tecnología e Innovación",
+    descripcion:
+      "Empresa de demostración enfocada en infraestructura tecnológica, transformación digital y desarrollo de sistemas empresariales.",
+    historia:
+      "Contenido provisional de demostración. Describí aquí el enfoque tecnológico de la filial, metodologías de trabajo e impacto en la modernización del grupo.",
+    logo: "assets/logos/filial-tech.svg",
+    imagen: "assets/img/sede-corporativa.jpg",
+    colorAcento: "#6E99B8",
+    esDemo: true,
+    servicios: [
+      "Arquitectura e integración de sistemas",
+      "Ciberseguridad y respaldo corporativo",
+      "Desarrollo de plataformas a medida",
+      "Soporte tecnológico gestionado"
+    ],
+    telefono: "+595 21 000 003",
+    email: "tecnologia@midominio.com.py",
+    whatsapp: "",
+    redesSociales: {
+      linkedin: "",
+      instagram: ""
+    }
+  },
+  {
+    id: "empresa-4",
+    nombre: "Alianza Capital [Demo]",
+    slug: "alianza-capital",
+    area: "Servicios Financieros",
+    descripcion:
+      "Empresa de demostración orientada a estructuración corporativa, gestión patrimonial y asesoramiento financiero estratégico.",
+    historia:
+      "Contenido provisional de demostración. Reservado para detallar la trayectoria financiera, principios de gobierno corporativo y alcance de asesoría.",
+    logo: "assets/logos/filial-capital.svg",
+    imagen: "assets/img/hero-holding.jpg",
+    colorAcento: "#C9B896",
+    esDemo: true,
+    servicios: [
+      "Asesoramiento financiero corporativo",
+      "Evaluación de proyectos de inversión",
+      "Planificación y control presupuestario",
+      "Gobierno corporativo y compliance"
+    ],
+    telefono: "+595 21 000 004",
+    email: "capital@midominio.com.py",
+    whatsapp: "",
+    redesSociales: {
+      linkedin: ""
+    }
   }
 ];

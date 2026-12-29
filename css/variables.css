@@ -1,42 +1,83 @@
-/* ==========================================================
-   VARIABLES GLOBALES — editá acá colores, tipografía y tamaños
-   ========================================================== */
-:root {
-  /* Negro carbón y dorado champagne */
-  --color-primario: #1b1915;
-  --color-primario-oscuro: #080808;
-  --color-primario-claro: #29251e;
-  --color-acento: #c7a86c;
-  --color-acento-texto: #ddc28f;
-  --color-fondo: #0a0a0b;
-  --color-fondo-alt: #111113;
-  --color-superficie: #171719;
-  --color-borde: #2b2a28;
-  --color-texto: #f0eee9;
-  --color-texto-suave: #aaa7a0;
-  --color-texto-inverso: #ffffff;
-  --color-error: #ff8e88;
-  --color-ok: #7bd49b;
-  --color-foco: #e2c98f;
-  --color-filial: var(--color-acento); /* cada filial puede sobrescribirlo */
+/* ==========================================================================
+   VARIABLES DE DISEÑO — IDENTIDAD NEGRO CARBÓN METÁLICO
+   Modificá estos valores para personalizar colores, tipografía y espaciado
+   en todo el sitio desde un único punto central.
+   ========================================================================== */
 
-  /* Tipografía sans del sistema, sin dependencias externas */
-  --fuente-titulos: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --fuente-base: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --tam-base: 1.0625rem;
-  --tam-h1: clamp(2.3rem, 5.2vw, 3.9rem);
-  --tam-h2: clamp(1.7rem, 3.2vw, 2.4rem);
-  --tam-h3: 1.25rem;
+:root {
+  /* Paleta base: Negro carbón metálico */
+  --color-bg-deep: #08090A;          /* Fondo más profundo (hero overlay, footer) */
+  --color-bg-charcoal: #101113;      /* Fondo principal carbón */
+  --color-bg-graphite: #1C1F22;      /* Superficie elevada / tarjetas grafito */
+  --color-bg-graphite-alt: #23272B;  /* Superficie interactiva / hover */
+  --color-steel: #34393E;            /* Gris acero para bordes y divisores */
+  --color-steel-light: #4A5158;      /* Acero cepillado para hover de bordes */
+
+  /* Metales y textos */
+  --color-platinum: #B7BDC3;         /* Plata metálica (texto secundario y detalles) */
+  --color-light-gray: #E5E7E9;       /* Gris claro (lectura principal) */
+  --color-white: #FFFFFF;            /* Blanco puro (títulos y alto contraste) */
+
+  /* Acentos discretos (no compiten con el carbón metálico) */
+  --color-accent-champagne: #C4B49A; /* Champagne cepillado sutil */
+  --color-accent-champagne-soft: rgba(196, 180, 154, 0.14);
+  --color-accent-blue: #4E7FA8;      /* Azul acero eléctrico muy discreto (foco/estados) */
+  --color-accent-blue-soft: rgba(78, 127, 168, 0.16);
+
+  /* Estados semánticos sobrios */
+  --color-error: #D96B6B;
+  --color-error-bg: rgba(217, 107, 107, 0.1);
+  --color-warning: #C9A96E;
+  --color-warning-bg: rgba(201, 169, 110, 0.1);
+  --color-success: #79A88F;
+  --color-success-bg: rgba(121, 168, 143, 0.1);
+
+  /* Gradientes metálicos */
+  --grad-metallic-surface: linear-gradient(145deg, #212529 0%, #17191C 52%, #121416 100%);
+  --grad-metallic-hover: linear-gradient(145deg, #2A2F35 0%, #1D2125 55%, #16181B 100%);
+  --grad-metallic-bar: linear-gradient(180deg, rgba(16, 17, 19, 0.96) 0%, rgba(16, 17, 19, 0.88) 100%);
+  --grad-metallic-divider: linear-gradient(90deg, rgba(183, 189, 195, 0) 0%, rgba(183, 189, 195, 0.35) 50%, rgba(183, 189, 195, 0) 100%);
+  --grad-brushed-accent: linear-gradient(135deg, #E5E7E9 0%, #B7BDC3 45%, #8D949B 100%);
+  --grad-cta-band: linear-gradient(135deg, #16181B 0%, #1F2327 48%, #121416 100%);
+
+  /* Tipografía con fallback de sistema offline */
+  --font-display: 'Plus Jakarta Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+  --font-body: 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+
+  /* Escala tipográfica fluida */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.35rem;
+  --text-2xl: clamp(1.5rem, 2.4vw, 2rem);
+  --text-3xl: clamp(1.9rem, 3.2vw, 2.75rem);
+  --text-hero: clamp(2.35rem, 5vw, 4.15rem);
+
+  /* Bordes y radios */
+  --border-subtle: 1px solid rgba(183, 189, 195, 0.14);
+  --border-steel: 1px solid var(--color-steel);
+  --border-accent: 1px solid rgba(196, 180, 154, 0.42);
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+
+  /* Sombras de profundidad */
+  --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.32);
+  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.62);
+  --shadow-inset-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.08);
 
   /* Layout */
-  --ancho-contenedor: 1180px;
-  --ancho-texto: 68ch;
-  --espacio-seccion: clamp(3.5rem, 7vw, 6rem);
-  --alto-header: 78px;
-  --radio: 10px;
-  --sombra-menu: 0 24px 60px rgba(0, 0, 0, .55);
-  --transicion: .22s ease;
+  --container-max: 1220px;
+  --header-height: 76px;
+  --section-py: clamp(4.25rem, 7.5vw, 6.75rem);
+  --transition-fast: 180ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --transition-smooth: 320ms cubic-bezier(0.22, 1, 0.36, 1);
 
-  /* Imagen del hero (ruta relativa a este archivo CSS) */
-  --imagen-hero: url("../assets/img/hero.svg");
+  /* Capas z-index */
+  --z-base: 1;
+  --z-header: 100;
+  --z-dropdown: 120;
+  --z-mobile-nav: 150;
 }
